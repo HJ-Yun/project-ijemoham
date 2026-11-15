@@ -19,9 +19,45 @@ repositories {
 }
 
 dependencies {
+
+    // Spring Web
+    // 1. MVC Pattern
+    //    -> Model(data) / View(screen) / Controller(request handling)
+    //    -> DispatcherServlet receives every request and delegates it to the proper Controller
+    // 2. RESTful API
+    //    -> Resource(URI), Verb(GET/POST/PUT/PATCH/DELETE), Representation(JSON)
+    //    -> PUT: replace whole resource / PATCH: modify part of it
+    //    -> Jackson converts Java object <-> JSON (serialization / deserialization)
+    // 3. Embedded Tomcat
+    //    -> Runs with main() without installing a separate server
     implementation 'org.springframework.boot:spring-boot-starter-webmvc'
     testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    // Spring Boot DevTools
+    // 1. Automatic Restart
+    //    -> Detects classpath changes and restarts the app
+    //    -> Only my classes are reloaded (library jars are kept), so it is faster than a full restart
+    // 2. LiveReload
+    //    -> Refreshes the browser when resources change
+    // 3. Development only
+    //    -> Registered as developmentOnly, disabled in production (java -jar)
+    developmentOnly 'org.springframework.boot:spring-boot-devtools'
+
+    // Spring Data JPA
+    // 1. ORM (Object-Relational Mapping)
+    //    -> Class <-> Table / Field <-> Column / Object <-> Row
+    // 2. Layers
+    //    -> JPA (standard spec) / Hibernate (implementation) / Spring Data JPA (Repository support)
+    // 3. Repository
+    //    -> Declare an interface extending JpaRepository, Spring generates the implementation
+    //    -> Query methods: findByName(...) is converted to SQL by method name
+    // 4. Persistence Context
+    //    -> Entities are managed in a transaction, changes are detected and flushed (Dirty Checking)
+    // 5. Needs DB driver and datasource settings
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+
 }
 
 tasks.named('test') {
