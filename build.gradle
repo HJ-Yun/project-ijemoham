@@ -57,6 +57,44 @@ dependencies {
     // 5. Needs DB driver and datasource settings
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
 
+    // Lombok
+    // 1. Generates boilerplate code at compile time (annotation processor)
+    //    -> No effect on runtime performance
+    // 2. Main annotations
+    //    -> @Getter, @NoArgsConstructor, @AllArgsConstructor, @RequiredArgsConstructor, @Builder, @Slf4j
+    // 3. Constructor injection
+    //    -> @RequiredArgsConstructor + final field
+    // 4. Caution
+    //    -> Avoid @Data / @Setter on JPA entities
+    //    -> Needs both compileOnly and annotationProcessor in Gradle
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    // MySQL Driver (mysql-connector-j)
+    // 1. JDBC driver
+    //    -> JDBC: Java standard interface for DB access
+    //    -> Driver: MySQL-specific implementation of JDBC
+    // 2. Gradle scope
+    //    -> runtimeOnly (not imported in code, needed only at runtime)
+    // 3. Needs datasource settings
+    //    -> url, username, password in application.yml
+    //    -> Database itself must be created beforehand
+    runtimeOnly 'com.mysql:mysql-connector-j'
+
+    // Thymeleaf
+    // 1. Server-side template engine (View in MVC)
+    //    -> Fills HTML templates with Model data and responds with complete HTML
+    // 2. Natural Template
+    //    -> th: attributes are ignored when opened without a server
+    // 3. Expressions
+    //    -> ${} variable / *{} selection / @{} link
+    // 4. Main attributes
+    //    -> th:text, th:each, th:if, th:href, th:object, th:field
+    // 5. Escaping
+    //    -> th:text escapes HTML (XSS defense), th:utext does not
+    // 6. Location
+    //    -> templates/ for HTML, static/ for CSS/JS
+    implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
 
 }
 

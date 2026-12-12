@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<header class="site-header" th:fragment="header">
+    <link rel="stylesheet" th:href="@{/css/header.css}">
+    <div class="site-logo">
+        <a th:href="@{/}">IJEMOHAM</a>
+    </div>
+    <nav class="site-nav">
+        <ul>
+            <li><a th:href="@{/dashboard}">Dash Board</a></li>
+            <li><a th:href="@{/hot-items}">Hot Items</a></li>
+            <li><a th:href="@{/article}">Article</a></li>
+            <li><a th:href="@{/game}">Game</a></li>
+            <li><button class="login-btn">Login</button></li>
+        </ul>
+    </nav>
+</header>
+
+</body>
+</html>
